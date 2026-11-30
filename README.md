@@ -1,4 +1,4 @@
-Bạn có thể đặt nội dung sau vào file **`README.md` ở thư mục gốc** của repo:
+
 
 ```markdown
 # CSDL Nhóm 085 – Quản lý siêu thị mini
