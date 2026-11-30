@@ -1,6 +1,6 @@
 
 
-```markdown
+
 # CSDL Nhóm 085 – Quản lý siêu thị mini
 
 Bài tập xây dựng cơ sở dữ liệu quản lý bán hàng cho siêu thị mini trên SQL Server, gồm mô hình dữ liệu, dữ liệu mẫu, truy vấn nghiệp vụ và phần minh họa sao lưu – phục hồi CSDL.
@@ -96,4 +96,4 @@ Hướng dẫn chi tiết và ảnh kết quả nằm trong thư mục `Phan2_Ly
 - `TongTien` trong dữ liệu mẫu được tính từ các dòng chi tiết hóa đơn khi nạp dữ liệu. Các script hiện tại chưa tự động cập nhật tổng tiền và tồn kho khi phát sinh giao dịch bán hàng mới.
 - Demo phục hồi tạo file `.bak`, `.trn` và CSDL bản sao; hãy kiểm tra quyền truy cập và dung lượng trống trước khi chạy.
 - Các file báo cáo, slide, sơ đồ CSDL và ảnh kết quả có sẵn trong những thư mục tương ứng để đối chiếu với script.
-```
+
