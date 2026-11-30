@@ -1,0 +1,17 @@
+﻿HƯỚNG DẪN CHẠY
+
+1. Chạy Phan1/01_CreateTables.sql nếu chưa có QL_MiniMart.
+2. Mở 04_Demo_Chapter22.sql trong SSMS bằng tài khoản có quyền tạo CSDL, sao lưu và phục hồi.
+3. Nếu cần đổi nơi lưu backup, sửa @ThuMucBackup thành thư mục có sẵn trên máy SQL Server và cấp quyền đọc/ghi cho dịch vụ SQL Server.
+4. Chạy toàn bộ file trong cùng một cửa sổ truy vấn. Script sử dụng bảng tạm giữa các khối GO.
+5. Xem các bảng kết quả từ 00_CHUAN_BI đến 12_KET_LUAN.
+
+KẾT QUẢ
+
+Giá từ 20000 tăng lên 21000, sau ROLLBACK trở về 20000.
+CHECKPOINT có hai bản ghi LOP_BEGIN_CKPT và LOP_END_CKPT.
+Sau khi xóa bảng, ObjectIdChiTiet nhận NULL.
+Sau phục hồi, bảng chi tiết và khách hàng mới xuất hiện trở lại.
+Mốc 12 trả về ĐẠT.
+
+Các hình kết quả nằm trong Anh_Demo_Phan2.
