@@ -1,101 +1,107 @@
+# ĐỒ ÁN MÔN HỌC: CƠ SỞ DỮ LIỆU
+## Quản lý Hệ thống MiniMart & Nghiên cứu Chương 22: Phục hồi CSDL (Database Recovery)
 
-# CSDL Nhóm 085 – Quản lý siêu thị mini
+**Trường:** Học viện Công nghệ Bưu chính Viễn thông – Cơ sở TP. Hồ Chí Minh (PTITHCM)  
+**Môn học:** Cơ sở dữ liệu  
+**Giảng viên hướng dẫn:** Nguyễn Thị Hải Tuyết 
+**Lớp / Học kỳ:** D25CQAT02-N
+**Nhóm thực hiện:** Nhóm 085
 
-Đồ án môn Cơ sở dữ liệu xây dựng hệ thống quản lý bán hàng cho siêu thị mini trên **SQL Server**. Repository gồm mô hình dữ liệu, các script SQL, báo cáo, kết quả truy vấn và phần demo về sao lưu – phục hồi cơ sở dữ liệu.
+---
 
-## Tổng quan
+## 1. Danh sách thành viên & Phân công công việc
 
-Cơ sở dữ liệu `QL_MiniMart` quản lý 6 nhóm thông tin chính:
+| STT | MSSV | Họ và tên | Vai trò / Nhiệm vụ chính | Mức độ đóng góp |
+| :---: | :---: | :--- | :--- | :---: |
+| 1 | `N25DCAT088` | `Vũ Đắc Lộc` | Nhóm trưởng, thiết kế ERD & Mô hình quan hệ, tổng hợp báo cáo | 100% |
+| 2 | `N25DCAT085` | `Lê Đăng Khoa` | Viết script tạo bảng (`01`), dữ liệu mẫu (`02`) & kiểm thử | 100% |
+| 3 | `N25DCAT091` | `Trương Đức Nguyên` | Viết 15 câu truy vấn nghiệp vụ (`03`) & chụp kết quả SSMS | 100% |
+| 4 | `N25DCAT102` | `Phan Tuấn Tài` | Nghiên cứu lý thuyết Chương 22 & soạn Slide thuyết trình | 100% |
+| 5 | `N25DCAT098` | `Lê Nguyễn Thanh Quang` | Xây dựng kịch bản & chạy Demo SQL Server (`04_Demo_Chapter22.sql`) | 100% |
 
-| Bảng | Nội dung |
-|---|---|
-| `LOAISANPHAM` | Phân loại sản phẩm |
-| `SANPHAM` | Thông tin sản phẩm, giá bán và tồn kho |
-| `KHACHHANG` | Thông tin khách hàng và điểm tích lũy |
-| `NHANVIEN` | Thông tin nhân viên |
-| `HOADON` | Thông tin hóa đơn |
-| `CHITIETHOADON` | Các sản phẩm thuộc từng hóa đơn |
+---
 
-Mô hình sử dụng khóa chính, khóa ngoại và các ràng buộc dữ liệu để thể hiện mối quan hệ giữa các bảng.
+## 2. Truy cập nhanh tài liệu nộp bài
 
-## Nội dung thực hiện
+Giảng viên có thể bấm trực tiếp vào các liên kết dưới đây để xem nhanh sản phẩm của nhóm trên trình duyệt:
 
-### 1. Thiết kế và truy vấn cơ sở dữ liệu
+- **Báo cáo Phần 1 – QL MiniMart (PDF – đọc trực tiếp không lỗi font):** [BaoCao_Phan1_QL_MiniMart.pdf](./BaoCao_TongHop/BaoCao_Phan1_QL_MiniMart.pdf)
+- **Báo cáo Phần 1 – QL MiniMart (Word):** [BaoCao_Phan1_QL_MiniMart.docx](./BaoCao_TongHop/BaoCao_Phan1_QL_MiniMart.docx)
+- **Báo cáo Phần 2 – Chương 22 Recovery (PDF):** [Nhom085_BaoCao_Chuong22.pdf](./BaoCao_TongHop/Nhom085_BaoCao_Chuong22.pdf)
+- **Báo cáo Phần 2 – Chương 22 Recovery (Word):** [Nhom085_BaoCao_Chuong22.docx](./BaoCao_TongHop/Nhom085_BaoCao_Chuong22.docx)
+- **Slide thuyết trình Chương 22 (Recovery):** [Nhom085_Slides_Chuong22.pptx](./BaoCao_TongHop/Nhom085_Slides_Chuong22.pptx)
+- **SQL Script Phần 1 chạy hoàn chỉnh (1 file duy nhất):** [00_FullScript_Tested.sql](./Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/00_FullScript_Tested.sql)
+- **SQL Script Demo Chương 22:** [04_Demo_Chapter22.sql](./Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/04_Demo_Chapter22.sql)
+- **Hướng dẫn chạy Demo Chương 22:** [HUONG_DAN_CHAY.txt](./Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/HUONG_DAN_CHAY.txt)
 
-- Xây dựng sơ đồ ERD và mô hình quan hệ.
-- Tạo cơ sở dữ liệu, bảng và các ràng buộc.
-- Nạp dữ liệu mẫu phục vụ kiểm tra.
-- Thực hiện **15 truy vấn** về tìm kiếm, thống kê và phân tích dữ liệu bán hàng.
-- Lưu ảnh kết quả truy vấn để đối chiếu.
+---
 
-### 2. Demo sao lưu và phục hồi
+## 3. Nội dung đề tài
 
-Phần demo Chương 22 trên SQL Server minh họa:
+### Phần 1: Thực hành Xây dựng CSDL Quản lý MiniMart (`QL_MiniMart`)
+Xây dựng cơ sở dữ liệu quản lý hoạt động bán hàng, nhập hàng và tồn kho cho cửa hàng tiện lợi MiniMart gồm **6 bảng quan hệ**, thiết lập chế độ phục hồi **`RECOVERY FULL`**, nhập dữ liệu mẫu tiếng Việt chuẩn và thực thi **15 câu truy vấn nghiệp vụ** (kết nối nhiều bảng, gom nhóm, truy vấn lồng, thống kê doanh thu/tồn kho...).
 
-- WAL, log giao tác và `ROLLBACK`.
-- `CHECKPOINT`.
-- Full backup và log backup.
-- Phục hồi dữ liệu sau một sự cố mô phỏng.
+#### Sơ đồ Thực thể Kết hợp (ERD)
+![Sơ đồ ERD MiniMart](./Phan1_ThucHanh_QL_MiniMart/MoHinh_CSDL/ERD_MiniMart.png)
 
-Demo sử dụng **cơ sở dữ liệu bản sao** `QL_MiniMart_DemoKhoa` để trình bày các thao tác phục hồi.
+#### Mô hình Quan hệ (6 bảng)
+![Mô hình quan hệ 6 bảng](./Phan1_ThucHanh_QL_MiniMart/MoHinh_CSDL/MoHinhQuanHe.png)
 
-## Cấu trúc repository
+> Xem toàn bộ 15 ảnh chụp kết quả thực thi truy vấn tại thư mục: [Anh_KetQua_TruyVan/](./Phan1_ThucHanh_QL_MiniMart/Anh_KetQua_TruyVan/)
+
+---
+
+### Phần 2: Lý thuyết & Thực nghiệm Chương 22 – Phục hồi CSDL (Database Recovery)
+Trình bày cơ chế ghi nhật ký giao tác và phục hồi hệ thống khi xảy ra sự cố, kết hợp thực nghiệm trực tiếp trên **Microsoft SQL Server** qua 3 kịch bản:
+1. **Write-Ahead Logging (WAL) & Cơ chế UNDO:** Theo dõi bản ghi nhật ký (`LSN`) trước và trong giao tác, sau đó mô phỏng quá trình hoàn tác (`ROLLBACK`) bằng Transaction Log.
+2. **Checkpoint:** Minh họa tác động của lệnh `CHECKPOINT` lên Transaction Log nhằm đẩy các trang dữ liệu bẩn (Dirty Pages) xuống ổ đĩa và rút ngắn thời gian phục hồi.
+3. **Backup & Restore sau sự cố:** Thực hiện sao lưu CSDL `QL_MiniMart`, thêm dữ liệu mới, giả lập sự cố xóa bảng và phục hồi toàn vẹn lại bảng cùng dữ liệu đã giao dịch.
+
+> Xem 8 ảnh chụp kết quả từng kịch bản Demo tại thư mục: [Anh_Demo_Phan2/](./Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/Anh_Demo_Phan2/)
+
+---
+
+## 4. Cấu trúc thư mục dự án
 
 ```text
-BaoCao_TongHop/
-├── BaoCao_Phan1_QL_MiniMart.docx
-├── BaoCao_Phan1_QL_MiniMart.pdf
-├── Nhom085_BaoCao_Chuong22.docx
-├── Nhom085_BaoCao_Chuong22.pdf
-└── Nhom085_Slides_Chuong22.pptx
-
-Phan1_ThucHanh_QL_MiniMart/
-├── MoHinh_CSDL/                 # Sơ đồ ERD và mô hình quan hệ
-├── Anh_KetQua_TruyVan/          # Ảnh kết quả 15 truy vấn
-└── Sql_Scripts/
-    ├── 00_FullScript_Tested.sql # Script tổng hợp
-    ├── 01_CreateTables.sql     # Tạo CSDL và các bảng
-    ├── 02_InsertData.sql       # Nạp dữ liệu mẫu
-    └── 03_Queries.sql          # 15 truy vấn
-
-Phan2_LyThuyet_Chuong22_Recovery/
-└── Demo_SQLServer/
-    ├── 04_Demo_Chapter22.sql   # Script demo sao lưu – phục hồi
-    ├── HUONG_DAN_CHAY.txt      # Hướng dẫn chạy demo
-    └── Anh_Demo_Phan2/         # Ảnh kết quả demo
+PTITHCM-CSDL-Nhom085-QLMiniMart/
+├── README.md                                  # Trang chủ giới thiệu, phân công & hướng dẫn chạy SQL
+├── BaoCao_TongHop/
+│   ├── BaoCao_Phan1_QL_MiniMart.docx          # Báo cáo Phần 1 (Word)
+│   ├── BaoCao_Phan1_QL_MiniMart.pdf           # Báo cáo Phần 1 (PDF)
+│   ├── Nhom085_BaoCao_Chuong22.docx           # Báo cáo Phần 2 – Chương 22 (Word)
+│   ├── Nhom085_BaoCao_Chuong22.pdf            # Báo cáo Phần 2 – Chương 22 (PDF)
+│   └── Nhom085_Slides_Chuong22.pptx           # Slide thuyết trình nhóm
+├── Phan1_ThucHanh_QL_MiniMart/
+│   ├── Anh_KetQua_TruyVan/                    # 15 ảnh chụp kết quả truy vấn (1.png – 15.png)
+│   ├── MoHinh_CSDL/
+│   │   ├── ERD_MiniMart.png                   # Ảnh sơ đồ ERD
+│   │   └── MoHinhQuanHe.png                   # Ảnh mô hình quan hệ 6 bảng
+│   └── Sql_Scripts/
+│       ├── 00_FullScript_Tested.sql           # Script gộp hoàn chỉnh chạy 1 lần
+│       ├── 01_CreateTables.sql                # Tạo DB QL_MiniMart (RECOVERY FULL) & 6 bảng
+│       ├── 02_InsertData.sql                  # Thêm dữ liệu mẫu tiếng Việt
+│       └── 03_Queries.sql                     # 15 câu truy vấn nghiệp vụ
+└── Phan2_LyThuyet_Chuong22_Recovery/
+    └── Demo_SQLServer/
+        ├── 04_Demo_Chapter22.sql              # Script demo: WAL/UNDO, Checkpoint, Backup/Restore
+        ├── HUONG_DAN_CHAY.txt                 # Hướng dẫn chi tiết cách chạy kịch bản Demo
+        └── Anh_Demo_Phan2/                    # 8 ảnh chụp kết quả Demo (01 – 08)
 ```
 
-## Cách chạy
+---
 
-### Yêu cầu
+## 5. Hướng dẫn chạy SQL Scripts trên SQL Server (SSMS)
 
-- SQL Server 2016 trở lên.
-- SQL Server Management Studio (SSMS).
-- Tài khoản có quyền phù hợp để tạo cơ sở dữ liệu, sao lưu và phục hồi khi chạy phần demo.
+### Bước 1: Triển khai Phần 1 (`QL_MiniMart`)
+Mở **SQL Server Management Studio (SSMS)** và chọn 1 trong 2 cách:
+- **Cách 1 (Khuyên dùng – Chạy nhanh 1 lần):** Mở và thực thi toàn bộ file `Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/00_FullScript_Tested.sql`.
+- **Cách 2 (Chạy tuần tự từng file):**
+  1. `01_CreateTables.sql` — Tạo cơ sở dữ liệu `QL_MiniMart` (chế độ `RECOVERY FULL`) và 6 bảng.
+  2. `02_InsertData.sql` — Chèn dữ liệu mẫu.
+  3. `03_Queries.sql` — Thực thi 15 câu truy vấn nghiệp vụ.
 
-### Phần 1: Quản lý siêu thị mini
-
-Mở SSMS và chạy lần lượt:
-
-1. `01_CreateTables.sql`
-2. `02_InsertData.sql`
-3. `03_Queries.sql`
-
-Hoặc chạy **`00_FullScript_Tested.sql`** để thực hiện cả ba bước trong một file. Chọn **một** trong hai cách chạy.
-
-### Phần 2: Demo sao lưu – phục hồi
-
-1. Chạy Phần 1 để có cơ sở dữ liệu `QL_MiniMart`.
-2. Mở `04_Demo_Chapter22.sql` trong SSMS.
-3. Nếu cần, chỉnh biến `@ThuMucBackup` thành thư mục lưu backup trên máy chạy SQL Server.
-4. Chạy toàn bộ script **trong cùng một cửa sổ truy vấn**.
-5. Theo dõi các mốc kết quả từ `00_CHUAN_BI` đến `12_KET_LUAN`.
-
-Xem thêm `HUONG_DAN_CHAY.txt` và thư mục `Anh_Demo_Phan2/` để đối chiếu kết quả.
-
-## Tài liệu và kết quả
-
-- **Báo cáo, slide:** `BaoCao_TongHop/`
-- **ERD và mô hình quan hệ:** `Phan1_ThucHanh_QL_MiniMart/MoHinh_CSDL/`
-- **Ảnh kết quả truy vấn:** `Phan1_ThucHanh_QL_MiniMart/Anh_KetQua_TruyVan/`
-- **Ảnh demo phục hồi:** `Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/Anh_Demo_Phan2/`
+### Bước 2: Thực nghiệm Phần 2 (Demo Chương 22 – Recovery)
+1. Đảm bảo đã chạy xong **Bước 1** để có sẵn CSDL `QL_MiniMart`.
+2. Đọc hướng dẫn chuẩn bị đường dẫn thư mục sao lưu trong file `Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/HUONG_DAN_CHAY.txt`.
+3. Mở file `04_Demo_Chapter22.sql` trên SSMS và **bôi đen chạy từng khối lệnh theo thứ tự** để quan sát Transaction Log (`LSN`), quá trình `UNDO`, `CHECKPOINT`, sự cố xóa bảng và kết quả `RESTORE`.
