@@ -1,39 +1,45 @@
 
-
-
 # CSDL Nhóm 085 – Quản lý siêu thị mini
 
-Bài tập xây dựng cơ sở dữ liệu quản lý bán hàng cho siêu thị mini trên SQL Server, gồm mô hình dữ liệu, dữ liệu mẫu, truy vấn nghiệp vụ và phần minh họa sao lưu – phục hồi CSDL.
+Đồ án môn Cơ sở dữ liệu xây dựng hệ thống quản lý bán hàng cho siêu thị mini trên **SQL Server**. Repository gồm mô hình dữ liệu, các script SQL, báo cáo, kết quả truy vấn và phần demo về sao lưu – phục hồi cơ sở dữ liệu.
 
-## Nội dung
+## Tổng quan
 
-### Phần 1: Quản lý siêu thị mini
+Cơ sở dữ liệu `QL_MiniMart` quản lý 6 nhóm thông tin chính:
 
-CSDL `QL_MiniMart` gồm 6 bảng:
-
-| Bảng | Chức năng |
+| Bảng | Nội dung |
 |---|---|
-| `LOAISANPHAM` | Lưu loại sản phẩm |
-| `SANPHAM` | Lưu sản phẩm, giá bán và số lượng tồn |
-| `KHACHHANG` | Lưu thông tin khách hàng và điểm tích lũy |
-| `NHANVIEN` | Lưu thông tin nhân viên |
-| `HOADON` | Lưu hóa đơn bán hàng |
-| `CHITIETHOADON` | Lưu các sản phẩm trong từng hóa đơn |
+| `LOAISANPHAM` | Phân loại sản phẩm |
+| `SANPHAM` | Thông tin sản phẩm, giá bán và tồn kho |
+| `KHACHHANG` | Thông tin khách hàng và điểm tích lũy |
+| `NHANVIEN` | Thông tin nhân viên |
+| `HOADON` | Thông tin hóa đơn |
+| `CHITIETHOADON` | Các sản phẩm thuộc từng hóa đơn |
 
-Các bảng sử dụng khóa chính, khóa ngoại và ràng buộc dữ liệu. Repo có 15 truy vấn minh họa lọc dữ liệu, kết bảng, thống kê, truy vấn con và `NOT EXISTS`.
+Mô hình sử dụng khóa chính, khóa ngoại và các ràng buộc dữ liệu để thể hiện mối quan hệ giữa các bảng.
 
-### Phần 2: Sao lưu và phục hồi
+## Nội dung thực hiện
 
-Script demo Chương 22 minh họa:
+### 1. Thiết kế và truy vấn cơ sở dữ liệu
 
-- Ghi log giao tác (WAL) và hoàn tác bằng `ROLLBACK`.
-- Quan sát bản ghi log của `CHECKPOINT`.
-- Tạo full backup và log backup.
-- Phục hồi CSDL sau tình huống xóa bảng mô phỏng.
+- Xây dựng sơ đồ ERD và mô hình quan hệ.
+- Tạo cơ sở dữ liệu, bảng và các ràng buộc.
+- Nạp dữ liệu mẫu phục vụ kiểm tra.
+- Thực hiện **15 truy vấn** về tìm kiếm, thống kê và phân tích dữ liệu bán hàng.
+- Lưu ảnh kết quả truy vấn để đối chiếu.
 
-**Demo được thực hiện trên CSDL bản sao `QL_MiniMart_DemoKhoa`, không chủ động xóa bảng trong CSDL gốc.**
+### 2. Demo sao lưu và phục hồi
 
-## Cấu trúc thư mục
+Phần demo Chương 22 trên SQL Server minh họa:
+
+- WAL, log giao tác và `ROLLBACK`.
+- `CHECKPOINT`.
+- Full backup và log backup.
+- Phục hồi dữ liệu sau một sự cố mô phỏng.
+
+Demo sử dụng **cơ sở dữ liệu bản sao** `QL_MiniMart_DemoKhoa` để trình bày các thao tác phục hồi.
+
+## Cấu trúc repository
 
 ```text
 BaoCao_TongHop/
@@ -44,56 +50,52 @@ BaoCao_TongHop/
 └── Nhom085_Slides_Chuong22.pptx
 
 Phan1_ThucHanh_QL_MiniMart/
-├── MoHinh_CSDL/
-├── Anh_KetQua_TruyVan/
+├── MoHinh_CSDL/                 # Sơ đồ ERD và mô hình quan hệ
+├── Anh_KetQua_TruyVan/          # Ảnh kết quả 15 truy vấn
 └── Sql_Scripts/
-    ├── 00_FullScript_Tested.sql
-    ├── 01_CreateTables.sql
-    ├── 02_InsertData.sql
-    └── 03_Queries.sql
+    ├── 00_FullScript_Tested.sql # Script tổng hợp
+    ├── 01_CreateTables.sql     # Tạo CSDL và các bảng
+    ├── 02_InsertData.sql       # Nạp dữ liệu mẫu
+    └── 03_Queries.sql          # 15 truy vấn
 
 Phan2_LyThuyet_Chuong22_Recovery/
 └── Demo_SQLServer/
-    ├── 04_Demo_Chapter22.sql
-    ├── HUONG_DAN_CHAY.txt
-    └── Anh_Demo_Phan2/
+    ├── 04_Demo_Chapter22.sql   # Script demo sao lưu – phục hồi
+    ├── HUONG_DAN_CHAY.txt      # Hướng dẫn chạy demo
+    └── Anh_Demo_Phan2/         # Ảnh kết quả demo
 ```
 
-## Yêu cầu môi trường
+## Cách chạy
 
-- SQL Server 2016 trở lên và SQL Server Management Studio (SSMS).
-- Tài khoản có quyền tạo CSDL, tạo bảng. Để chạy demo Phần 2, tài khoản cần thêm quyền sao lưu và phục hồi CSDL.
-- Dịch vụ SQL Server cần có quyền đọc/ghi tại thư mục lưu file backup.
+### Yêu cầu
 
-## Hướng dẫn chạy
+- SQL Server 2016 trở lên.
+- SQL Server Management Studio (SSMS).
+- Tài khoản có quyền phù hợp để tạo cơ sở dữ liệu, sao lưu và phục hồi khi chạy phần demo.
 
-### Cách 1: Chạy từng script
+### Phần 1: Quản lý siêu thị mini
 
-Mở các file trong SSMS và chạy theo đúng thứ tự:
+Mở SSMS và chạy lần lượt:
 
-1. `Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/01_CreateTables.sql`
-2. `Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/02_InsertData.sql`
-3. `Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/03_Queries.sql`
+1. `01_CreateTables.sql`
+2. `02_InsertData.sql`
+3. `03_Queries.sql`
 
-### Cách 2: Chạy script tổng hợp
+Hoặc chạy **`00_FullScript_Tested.sql`** để thực hiện cả ba bước trong một file. Chọn **một** trong hai cách chạy.
 
-Chạy `Phan1_ThucHanh_QL_MiniMart/Sql_Scripts/00_FullScript_Tested.sql` để tạo bảng, nạp dữ liệu mẫu và thực hiện 15 truy vấn trong một file.
+### Phần 2: Demo sao lưu – phục hồi
 
-**Chỉ chọn một trong hai cách trên.** Script tạo bảng và nạp dữ liệu mẫu có kiểm tra dữ liệu đã tồn tại, nên không dùng để chạy lặp trên cùng CSDL.
+1. Chạy Phần 1 để có cơ sở dữ liệu `QL_MiniMart`.
+2. Mở `04_Demo_Chapter22.sql` trong SSMS.
+3. Nếu cần, chỉnh biến `@ThuMucBackup` thành thư mục lưu backup trên máy chạy SQL Server.
+4. Chạy toàn bộ script **trong cùng một cửa sổ truy vấn**.
+5. Theo dõi các mốc kết quả từ `00_CHUAN_BI` đến `12_KET_LUAN`.
 
-### Chạy demo sao lưu – phục hồi
+Xem thêm `HUONG_DAN_CHAY.txt` và thư mục `Anh_Demo_Phan2/` để đối chiếu kết quả.
 
-1. Hoàn thành phần tạo CSDL `QL_MiniMart` trước.
-2. Mở `Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/04_Demo_Chapter22.sql` trong SSMS.
-3. Nếu cần, sửa biến `@ThuMucBackup` thành đường dẫn thư mục backup có sẵn trên **máy chạy SQL Server**.
-4. Chạy **toàn bộ file trong cùng một cửa sổ truy vấn**. Không tách các khối `GO` sang những phiên kết nối khác vì script sử dụng bảng tạm.
-5. Xem các mốc kết quả từ `00_CHUAN_BI` đến `12_KET_LUAN`.
+## Tài liệu và kết quả
 
-Hướng dẫn chi tiết và ảnh kết quả nằm trong thư mục `Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/`.
-
-## Lưu ý
-
-- `TongTien` trong dữ liệu mẫu được tính từ các dòng chi tiết hóa đơn khi nạp dữ liệu. Các script hiện tại chưa tự động cập nhật tổng tiền và tồn kho khi phát sinh giao dịch bán hàng mới.
-- Demo phục hồi tạo file `.bak`, `.trn` và CSDL bản sao; hãy kiểm tra quyền truy cập và dung lượng trống trước khi chạy.
-- Các file báo cáo, slide, sơ đồ CSDL và ảnh kết quả có sẵn trong những thư mục tương ứng để đối chiếu với script.
-
+- **Báo cáo, slide:** `BaoCao_TongHop/`
+- **ERD và mô hình quan hệ:** `Phan1_ThucHanh_QL_MiniMart/MoHinh_CSDL/`
+- **Ảnh kết quả truy vấn:** `Phan1_ThucHanh_QL_MiniMart/Anh_KetQua_TruyVan/`
+- **Ảnh demo phục hồi:** `Phan2_LyThuyet_Chuong22_Recovery/Demo_SQLServer/Anh_Demo_Phan2/`
